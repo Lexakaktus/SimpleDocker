@@ -29,90 +29,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
  "ShmSize": 67108864,
   "ExposedPorts": {
                 "80/tcp": {}
@@ -120,3 +36,16 @@
 
 
   "IPAddress": "172.17.0.2",
+
+  ## Part 2. Операции с контейнером
+
++ `docker exec container_id cat /etc/nginx/nginx.conf`
+    ![Alt text](picts/1.8.png)
++ `Создай на локальной машине файл nginx.conf` + Настрой в нем по пути /status отдачу страницы статуса сервера nginx
+    ![Alt text](picts/1.9.png)
++ Перезапусти nginx внутри докер-образа через команду exec
+    ![Alt text](picts/2.3.png)
+
++ Проверь, что по адресу `localhost:80/status `отдается страничка со статусом сервера nginx
+    ![Alt text](picts/1.10.png)
+

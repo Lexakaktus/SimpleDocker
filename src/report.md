@@ -49,3 +49,27 @@
 + Проверь, что по адресу `localhost:80/status `отдается страничка со статусом сервера nginx
     ![Alt text](picts/1.10.png)
 
++ Экспортируй контейнер в файл container.tar через команду export
+    ![Alt text](picts/2.4.export.png)
+
+
++ Останови контейнер
+    ![Alt text](picts/2.5.stop.png)
+
++ Удали образ через docker rmi [image_id|repository], не удаляя перед этим контейнеры
+    ![Alt text](picts/2.6.removeImages.png)
+
++ Удали остановленный контейнер
+    ![Alt text](picts/2.7.rmContainer.png)
+
++ Импортируй контейнер обратно через команду import
+    ![Alt text](picts/2.8.import.png)
++ Запусти импортированный контейнер
+    
+    
++ Проверь, что по адресу localhost:80/status отдается страничка со статусом сервера nginx
+
+
+
+
+## Part 3. Мини веб-сервер

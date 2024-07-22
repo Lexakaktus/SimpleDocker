@@ -1,12 +1,23 @@
-FROM nginx
+FROM ubuntu/nginx
 
-WORKDIR /home
+USER root
 
-COPY nginx/nginx.conf /etc/nginx/nginx.conf
+WORKDIR /home/
 
-COPY miniserver.c app/
+COPY ./nginx/nginx.conf /etc/nginx/nginx.conf
+COPY ./miniserver.c /home/
+COPY ./run.sh /home/
 
-RUN apt-get update && apt-get install -y gcc spawn-fcgi libfcgi-dev
-RUN gcc app/miniserver.c -lfcgi -o miniserver
+RUN apt-get update && apt-get upgrade && apt-get install -y gcc spawn-fcgi libfcgi-dev \
+    && rm -rf /var/lib/apt/lists \
+    addgroup -S nginx && adduser -S -G nginx nginx && passwd -d nginx && usermod -aG root nginx \
+    chown -R nginx:nginx /etc/nginx/nginx.conf; \
+    chown -R nginx:nginx /home; \
+    touch /var/run/nginx.pid; \
+    chown -R nginx:nginx /var/run/nginx.pid
 
-CMD spawn-fcgi -p 8080 miniserver && nginx -g 'daemon off;'
+USER nginx
+
+ENTRYPOINT ["sh", "./run.sh"]
+
+HEALTHCHECK NONE

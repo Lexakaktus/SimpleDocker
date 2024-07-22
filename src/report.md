@@ -1,48 +1,38 @@
 ## Part 1. Готовый докер 
 
-+  `docker pull nginx`
++  Возьми официальный докер-образ с nginx и выкачай его при помощи docker pull.
      ![Alt text](picts/1.0.png)
-+ `docker images`
++ Проверь наличие докер-образа через docker images.
     ![Alt text](picts/1.1.png)
-+ `docker run -d [image_id|repository]`
++ Запусти докер-образ через docker run -d [image_id|repository].
     ![Alt text](picts/1.2.png)
-+ `docker ps`
++ Проверь, что образ запустился через docker ps.
     ![Alt text](picts/1.3.png)
-+ `docker inspect [container_id|container_name]`  
++ Посмотри информацию о контейнере через docker inspect [container_id|container_name].  
     ![Alt text](<picts/Снимок экрана 2024-07-17 в 18.05.37.png>)
+    ![Alt text](picts/1.inspect.png)
 
-+ По выводу команды определи и помести в отчёт размер контейнера, список замапленных портов и ip контейнера
++ По выводу команды определи и помести в отчёт размер контейнера , список замапленных портов и ip контейнера
+    "ShmSize": 67108864,
+    ![Alt text](picts/1.000.png)
+    "IPAddress": "172.17.0.2",
 
-
-
-+ `docker stop [container_id|container_name]` + `docker ps`
++ Останови докер контейнер через docker stop [container_id|container_name]. Проверь, что контейнер остановился через docker ps.
     ![Alt text](picts/1.4.png)
 
-+ `по адресу localhost:80 доступна стартовая страница nginx`
++ Проверь, что в браузере по адресу localhost:80 доступна стартовая страница nginx.
     ![Alt text](picts/1.6.png)
-+ `docker restart [container_id|container_name]`
++ Перезапусти докер контейнер через docker restart [container_id|container_name].
     ![Alt text](picts/1.7.png)
 
 
-
-![Alt text](picts/1.000.png)
-
-
-
- "ShmSize": 67108864,
-  "ExposedPorts": {
-                "80/tcp": {}
-            }
-
-
-  "IPAddress": "172.17.0.2",
-
   ## Part 2. Операции с контейнером
 
-+ `docker exec container_id cat /etc/nginx/nginx.conf`
++ Прочитай конфигурационный файл nginx.conf внутри докер контейнера через команду exec.`docker exec [container_id] cat /etc/nginx/nginx.conf`
     ![Alt text](picts/1.8.png)
-+ `Создай на локальной машине файл nginx.conf` + Настрой в нем по пути /status отдачу страницы статуса сервера nginx
++ Создай на локальной машине файл nginx.conf + Настрой в нем по пути /status отдачу страницы статуса сервера nginx
     ![Alt text](picts/1.9.png)
+
 + Перезапусти nginx внутри докер-образа через команду exec
     ![Alt text](picts/2.3.png)
 
@@ -52,8 +42,7 @@
 + Экспортируй контейнер в файл container.tar через команду export
     ![Alt text](picts/2.4.export.png)
 
-
-+ Останови контейнер
++ Останови контейнер `docker stop [container id]`
     ![Alt text](picts/2.5.stop.png)
 
 + Удали образ через docker rmi [image_id|repository], не удаляя перед этим контейнеры
@@ -67,9 +56,50 @@
 + Запусти импортированный контейнер
     
     
-+ Проверь, что по адресу localhost:80/status отдается страничка со статусом сервера nginx
-
++ Проверь, что по адресу `localhost:80/status` отдается страничка со статусом сервера nginx
+    ![Alt text](picts/1.10.png)
 
 
 
 ## Part 3. Мини веб-сервер
+
++ Напиши мини-сервер на C и FastCgi, который будет возвращать простейшую страничку с надписью Hello World!. 
+    ![Alt text](picts/miniserv.png)
+
++ Запусти написанный мини-сервер через spawn-fcgi на порту 8080. 
+    ![Alt text](picts/3.2.png)
+
++ Напиши свой nginx.conf, который будет проксировать все запросы с 81 порта на 127.0.0.1:8080.
+    ![Alt text](picts/part3.ws1.3.1nginx.nano.png)
+
++ Проверь, что в браузере по localhost:81 отдается написанная тобой страничка.
+    ![Alt text](picts/part3.ws1.4.Localhost.png)
++ Положи файл nginx.conf по пути ./nginx/nginx.conf (это понадобится позже).
+
+
+
+## Part 4. Свой докер
+
++ Напиши свой докер-образ.
+    ![Alt text](picts/part4.ws1.1Dockerfile(ssh).png)
+
++ Собери написанный докер-образ через docker build при этом указав имя и тег. 
+    ![Alt text](picts/part4.ws1.2build-t.png)
+
++ Проверь через docker images, что все собралось корректно.
+    ![Alt text](picts/part4.ws1.3.images.png)
+
++ Запусти собранный докер-образ с маппингом 81 порта на 80 на локальной машине и маппингом папки ./nginx внутрь контейнера по адресу, где лежат конфигурационные файлы nginx'а (см. Часть 2).
+    ![Alt text](picts/4.4.png)
++ Проверь, что по localhost:80 доступна страничка написанного мини сервера.
+    ![Alt text](<Снимок экрана 2024-07-22 в 02.37.27.png>)
+
++ Допиши в ./nginx/nginx.conf проксирование странички /status, по которой надо отдавать статус сервера nginx.
+    ![Alt text](picts/part4.ws1.6.conf.nano.png)
+
++ Перезапусти докер-образ.
++ Проверь, что теперь по localhost:80/status отдается страничка со статусом nginx.
+    ![Alt text](<Снимок экрана 2024-07-22 в 02.39.15.png>)
+
+
+## Part 5. Dockle

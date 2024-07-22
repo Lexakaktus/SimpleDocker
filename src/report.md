@@ -10,7 +10,6 @@
     ![Alt text](picts/1.3.png)
 + Посмотри информацию о контейнере через docker inspect [container_id|container_name].  
     ![Alt text](<picts/Снимок экрана 2024-07-17 в 18.05.37.png>)
-    ![Alt text](picts/1.inspect.png)
 
 + По выводу команды определи и помести в отчёт размер контейнера , список замапленных портов и ip контейнера
     "ShmSize": 67108864,
@@ -103,3 +102,7 @@
 
 
 ## Part 5. Dockle
+
++ Просканируй образ из предыдущего задания через dockle [image_id|repository]. 
+    ![Alt text](picts/5.1.png)
+

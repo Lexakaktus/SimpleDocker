@@ -1,0 +1,15 @@
+version: '2'
+services:
+
+  simpdoc:
+    container_name: simpdoc
+    build: .
+    user: root
+
+  nginx_proxy:
+    container_name: n_proxy
+    image: nginx:latest
+    ports:
+      - "80:8080"
+    volumes:
+      - "./nginx/p6.conf:/etc/nginx/nginx.conf:ro"

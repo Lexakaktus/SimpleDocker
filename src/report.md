@@ -32,6 +32,9 @@
 + Создай на локальной машине файл nginx.conf + Настрой в нем по пути /status отдачу страницы статуса сервера nginx
     ![Alt text](picts/1.9.png)
 
++ Скопируй созданный файл nginx.conf внутрь докер-образа через команду docker cp.
+    ![Alt text](picts/cp.png)
+
 + Перезапусти nginx внутри докер-образа через команду exec
     ![Alt text](picts/2.3.png)
 
@@ -53,7 +56,7 @@
 + Импортируй контейнер обратно через команду import
     ![Alt text](picts/2.8.import.png)
 + Запусти импортированный контейнер
-    
+    ![Alt text](picts/run_it.png)
     
 + Проверь, что по адресу `localhost:80/status` отдается страничка со статусом сервера nginx
     ![Alt text](picts/1.10.png)
